@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Claim Your Reward 🎁</title>
+  <style>
+    :root {
+      --bg-dark: #0b1220;
+      --bg-light: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-start: #06b6d4;
+      --accent-end: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-light), var(--bg-dark));
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.7);
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 8px;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      transition: transform 0.15s ease, opacity 0.2s;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+      color: white;
+      box-shadow: 0 6px 20px rgba(59,130,246,0.25);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+    }
+
+    .stage {
+      margin-top: 20px;
+      min-height: 120px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .finger {
+      font-size: 90px;
+      opacity: 0;
+      transform: scale(0.1) rotate(-10deg);
+      transition: transform 0.5s ease, opacity 0.4s ease;
+      user-select: none;
+    }
+
+    .revealed .finger {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .reset {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: underline;
+      background: none;
+      padding: 6px 8px;
+    }
+
+    .reset:active {
+      opacity: 0.7;
+    }
+
+    /* Mobile-friendly adjustments */
+    @media (max-width: 480px) {
+      h1 { font-size: 1.25rem; }
+      p { font-size: 0.85rem; }
+      .finger { font-size: 70px; }
+      .card { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Claim Your Reward 🎉</h1>
+    <p>Click the button below to claim your special reward.</p>
+
+    <button id="claimBtn" class="btn">Claim Your Reward</button>
+
+    <div id="stage" class="stage">
+      <div id="finger" class="finger" role="img" aria-label="middle finger">🖕</div>
+    </div>
+
+    <div id="caption" class="caption">Press to reveal.</div>
+    <button id="resetBtn" class="reset" hidden>Reset</button>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("claimBtn");
+      const reset = document.getElementById("resetBtn");
+      const stage = document.getElementById("stage");
+      const caption = document.getElementById("caption");
+
+      btn.addEventListener("click", () => {
+        stage.classList.add("revealed");
+        btn.disabled = true;
+        caption.textContent = "Here's your reward 😆";
+        reset.hidden = false;
+      });
+
+      reset.addEventListener("click", () => {
+        stage.classList.remove("revealed");
+        btn.disabled = false;
+        caption.textContent = "Press to reveal.";
+        reset.hidden = true;
+      });
+    });
+  </script>
+</body>
+</html>
